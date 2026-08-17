@@ -1,6 +1,8 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { Filing, formatMoney, transactionLabels, TransactionKey } from "./filing";
 
+const PUBLIC_BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 function safeText(form: ReturnType<PDFDocument["getForm"]>, name: string, value: string) {
   try { form.getTextField(name).setText(value || ""); } catch { /* PDF revisions can rename fields */ }
 }
@@ -19,7 +21,7 @@ function download(bytes: Uint8Array, filename: string) {
 const addressLine = (f: Filing) => [f.entity.address.city, f.entity.address.region, f.entity.address.postalCode].filter(Boolean).join(", ");
 
 export async function generate5472(f: Filing, preview = false) {
-  const source = await fetch("/form-5472-template.pdf").then((r) => r.arrayBuffer());
+  const source = await fetch(`${PUBLIC_BASE_PATH}/form-5472-template.pdf`).then((r) => r.arrayBuffer());
   const pdf = await PDFDocument.load(source);
   const form = pdf.getForm();
   const year = String(f.taxYear);
@@ -66,7 +68,7 @@ export async function generate5472(f: Filing, preview = false) {
 }
 
 export async function generate1120(f: Filing, preview = false) {
-  const source = await fetch("/form-1120-template.pdf").then((r) => r.arrayBuffer());
+  const source = await fetch(`${PUBLIC_BASE_PATH}/form-1120-template.pdf`).then((r) => r.arrayBuffer());
   const pdf = await PDFDocument.load(source);
   const form = pdf.getForm();
   safeText(form, "topmostSubform[0].Page1[0].NameFieldsReadOrder[0].f1_4[0]", f.entity.legalName);
