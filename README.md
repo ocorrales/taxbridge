@@ -1,6 +1,6 @@
 # Taxbridge
 
-Taxbridge is a browser-based MVP that guides foreign owners of single-member U.S. LLCs through a plain-English questionnaire and generates reviewable drafts of:
+Taxbridge is a browser-based application that guides foreign owners of single-member U.S. LLCs through a plain-English questionnaire and generates reviewable drafts of:
 
 - IRS Form 5472
 - Pro forma IRS Form 1120
@@ -47,6 +47,7 @@ https://ocorrales.github.io/taxbridge/
 
 - [Business specifications](./BUSINESS_SPECS.md)
 - [Technical specifications](./TECHNICAL_SPECS.md)
+- [Changelog](./CHANGELOG.md)
 
 ## Important disclaimer
 

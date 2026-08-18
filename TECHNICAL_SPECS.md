@@ -1,10 +1,10 @@
-# Taxbridge — Especificación técnica del MVP implementado
+# Taxbridge — Especificación técnica del producto implementado
 
 ## 1. Resumen técnico
 
 Taxbridge es una aplicación web **client-side** construida con React, TypeScript y Vinext. El estado fiscal se mantiene en memoria durante la edición y se persiste mediante `localStorage`. Los PDFs se completan y generan en el navegador usando `pdf-lib` y plantillas oficiales incluidas como archivos estáticos.
 
-No existe backend de negocio, API propia, autenticación ni base de datos en el MVP.
+No existe backend de negocio, API propia, autenticación ni base de datos en la versión actual.
 
 ```text
 React UI
@@ -52,7 +52,7 @@ public/
   hosting.json        Configuración opcional de OpenAI Sites
 ```
 
-El proyecto conserva algunos archivos del starter relacionados con Worker, Drizzle y ejemplos de D1. No forman parte del flujo funcional del MVP y están excluidos del chequeo TypeScript principal.
+El proyecto conserva algunos archivos del starter relacionados con Worker, Drizzle y ejemplos de D1. No forman parte del flujo funcional del producto y están excluidos del chequeo TypeScript principal.
 
 ## 4. Modelo de dominio
 
@@ -128,7 +128,7 @@ El estado `step` controla nueve vistas internas:
 8 Generate
 ```
 
-No se utiliza un router para cada paso. Esto simplifica el MVP, mientras `currentStep` permite reanudar el punto alcanzado.
+No se utiliza un router para cada paso. Esto simplifica la implementación actual, mientras `currentStep` permite reanudar el punto alcanzado.
 
 ### Componentes internos reutilizables
 

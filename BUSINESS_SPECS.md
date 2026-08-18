@@ -1,4 +1,4 @@
-# Taxbridge — Especificación de negocio del MVP
+# Taxbridge — Especificación de negocio del producto
 
 ## 1. Resumen del producto
 
@@ -13,7 +13,7 @@ Elegibilidad → Datos fiscales → Empresa → Propietario → Partes relaciona
 → Transacciones → Revisión → Generación de formularios
 ```
 
-El MVP funciona completamente en el navegador. No requiere cuenta, backend ni base de datos.
+La versión actual funciona completamente en el navegador. No requiere cuenta, backend ni base de datos.
 
 ## 2. Problema que resuelve
 
@@ -29,7 +29,7 @@ Taxbridge busca:
 
 ## 3. Usuario objetivo
 
-El MVP está diseñado exclusivamente para este escenario:
+El producto está diseñado exclusivamente para este escenario:
 
 - LLC constituida en Estados Unidos;
 - un único propietario;
@@ -77,7 +77,7 @@ Se pregunta:
 - condición fiscal estadounidense del propietario;
 - existencia de una elección para tributar como corporación.
 
-Solo puede continuar el escenario exacto soportado por el MVP. Los casos no soportados reciben un mensaje claro y una recomendación de consultar a un profesional.
+Solo puede continuar el escenario exacto soportado por el producto. Los casos no soportados reciben un mensaje claro y una recomendación de consultar a un profesional.
 
 ### 5.3 Año fiscal
 
@@ -119,7 +119,7 @@ Se pregunta si hubo transacciones con otra persona o empresa relacionada además
 - país;
 - identificación fiscal, cuando corresponda.
 
-El MVP admite una parte relacionada adicional.
+La versión actual admite una parte relacionada adicional.
 
 ### 5.7 Transacciones
 
@@ -219,7 +219,7 @@ La interfaz ofrece una acción para eliminar todos los filings guardados localme
 - utiliza la primera página de la plantilla oficial;
 - completa nombre, dirección, EIN y fecha de constitución;
 - añade las indicaciones `Foreign-owned U.S. DE` y `PRO FORMA`;
-- elimina las páginas no requeridas para el borrador pro forma del MVP.
+- elimina las páginas no requeridas para el borrador pro forma generado.
 
 ## 9. Posicionamiento legal y fiscal
 
@@ -231,7 +231,7 @@ El producto debe comunicar siempre que:
 - la clasificación y correspondencia final de las transacciones con líneas del IRS puede requerir juicio profesional;
 - los PDFs producidos son borradores para revisión, no una presentación electrónica ante el IRS.
 
-## 10. Fuera del alcance del MVP
+## 10. Fuera del alcance actual
 
 - autenticación y cuentas de usuario;
 - backend y base de datos;
@@ -249,9 +249,9 @@ El producto debe comunicar siempre que:
 - portal para profesionales;
 - colaboración entre usuarios.
 
-## 11. Criterios de éxito del MVP
+## 11. Criterios de éxito del producto
 
-El MVP cumple su objetivo cuando un usuario dentro del escenario soportado puede:
+El producto cumple su objetivo cuando un usuario dentro del escenario soportado puede:
 
 1. confirmar su elegibilidad;
 2. completar el cuestionario sin interpretar el formulario del IRS;
@@ -265,7 +265,7 @@ El MVP cumple su objetivo cuando un usuario dentro del escenario soportado puede
 Una versión posterior podría sustituir el repositorio local por una API sin cambiar el modelo conceptual:
 
 ```text
-MVP: navegador → LocalStorageRepository
+Versión actual: navegador → LocalStorageRepository
 V2:  usuario → autenticación → API → base de datos
 ```
 

@@ -1,10 +1,11 @@
 import { Filing } from "./filing";
 
 const KEY = "5472_filings";
+const blankAdditional5472: Filing["additional5472"] = { proFormaInitialReturn: "", proFormaFinalReturn: "", proFormaNameChange: "", proFormaAddressChange: "", initialFilingYear: "", estimatesUsed: "", nonmonetaryTransactions: "", importsFromRelatedParty: "", inventoryAboveCustomsValue: "", importSupportDocuments: "", costSharingArrangement: "", disallowedInterestOrRoyalty: "", disallowedDeductionAmount: "", fdiiDeduction: "", fdiiPropertyReceipts: "", fdiiIntangibleReceipts: "", fdiiServiceReceipts: "", loanWithinSafeHarbor: "", loanOutsideSafeHarbor: "", coveredDebtInstrument: "", coveredTransactionAmount: "", relatedPartyDebtAmount: "", baseErosionPayments: "", baseErosionTaxBenefits: "", qualifiedDerivativePayments: "" };
 
 export function listFilings(): Filing[] {
   if (typeof window === "undefined") return [];
-  try { return JSON.parse(localStorage.getItem(KEY) || "[]") as Filing[]; } catch { return []; }
+  try { return (JSON.parse(localStorage.getItem(KEY) || "[]") as Filing[]).map((filing) => ({ ...filing, additional5472: { ...blankAdditional5472, ...filing.additional5472 } })); } catch { return []; }
 }
 
 export function saveFiling(filing: Filing) {
