@@ -68,6 +68,8 @@ This file records user-visible and technically significant changes to Taxbridge.
 
 ### Fixed
 
+- Stabilized the complete landing-page layout across English and Spanish. The hero copy, sample card, benefit area, filing controls, process section, and responsive breakpoints now reserve consistent space for the longest translation so switching languages changes text without shifting surrounding content.
+- Fixed the language selector position on the landing page and filing flow. It is always the last header control and occupies a fixed-width slot, so switching languages no longer moves it.
 - Fixed stale PDF previews and unexplained validation errors after returning to the app.
   - Temporary PDF previews are cleared when a restored page or newly detected blocking error makes the browser URL invalid.
   - The generation screen now names every blocking field, explains what is wrong, and links directly to the relevant answer.
